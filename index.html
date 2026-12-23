@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE HAPPYBOX — สั่งกาแฟ & ขนม</title>
+  <style>
+    :root {
+      --bg: #faf7f4;
+      --card: #ffffff;
+      --ink: #2b211b;
+      --muted: #78695e;
+      --accent: #7a4b2a;
+      --accent-2: #e86a2c;
+      --line: #eadfd6;
+      --ok: #1f7a4c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 110px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: #fff; border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+    }
+    .brand { font-weight: 700; font-size: 18px; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto;
+      padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line);
+    }
+    .tab {
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      padding: 7px 14px; border-radius: 999px; white-space: nowrap; cursor: pointer; font-size: 14px;
+    }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px 16px; }
+    .menu-item {
+      display: flex; gap: 12px; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 10px; margin-bottom: 10px;
+    }
+    .thumb {
+      width: 76px; height: 76px; border-radius: 10px; object-fit: cover;
+      background: #f1e6dc; display: flex; align-items: center; justify-content: center;
+      font-size: 28px; flex-shrink: 0;
+    }
+    .info { flex: 1; min-width: 0; }
+    .name { font-weight: 700; font-size: 15px; }
+    .desc { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
+    .price { font-weight: 700; color: var(--accent); }
+    .qty-box { display: flex; align-items: center; gap: 6px; }
+    .btn-q {
+      width: 32px; height: 32px; border-radius: 999px; border: none;
+      background: var(--accent-2); color: #fff; font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .btn-q.minus { background: #efe4da; color: var(--ink); }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 14px; margin-top: 16px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 13px; margin-bottom: 4px; color: var(--muted); }
+    input, select, textarea {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--line);
+      border-radius: 10px; font-size: 14px; background: #fff; color: var(--ink);
+    }
+    .row { margin-bottom: 10px; }
+    .cart-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: #fff; border-top: 1px solid var(--line); padding: 12px 16px;
+      box-shadow: 0 -4px 16px rgba(0,0,0,.06);
+    }
+    .cart-inner {
+      max-width: 720px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .primary {
+      background: var(--accent); color: #fff; border: none; border-radius: 12px;
+      padding: 12px 16px; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .summary-box {
+      white-space: pre-line; background: #faf7f4; border: 1px dashed var(--accent);
+      border-radius: 12px; padding: 12px; font-size: 13px; margin-top: 10px;
+    }
+    .status { font-size: 13px; color: var(--ok); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">THE HAPPYBOX</div>
+    <div class="sub">LINE @cvc7065q • เริ่มชงหลังตรวจสลิป • รับเร็วสุดหลังสั่ง 15 นาที</div>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="container">
+    <div id="menuList"></div>
+
+    <div class="card">
+      <h3>รายละเอียดการรับ & ตัวเลือก</h3>
+      <div class="grid-2">
+        <div class="row">
+          <label>ชื่อลูกค้า *</label>
+          <input id="custName" placeholder="เช่น คุณเมย์" />
+        </div>
+        <div class="row">
+          <label>ชื่อ LINE / เบอร์โทร *</label>
+          <input id="custContact" placeholder="เช่น May / 08x-xxx-xxxx" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="row">
+          <label>รูปแบบการรับ</label>
+          <select id="orderType">
+            <option value="มารับเอง">มารับเอง</option>
+            <option value="ทานที่ร้าน">ทานที่ร้าน</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>ช่วงเวลารับ (Slot 15 นาที)</label>
+          <select id="pickupSlot"></select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="row">
+          <label>ความหวาน (เครื่องดื่ม)</label>
+          <select id="sweetness">
+            <option value="หวานปกติ">หวานปกติ</option>
+            <option value="หวานน้อย">หวานน้อย</option>
+            <option value="ไม่หวาน">ไม่หวาน</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>หมายเหตุเพิ่มเติม</label>
+          <input id="note" placeholder="เช่น คั่วกลาง, แยกน้ำแข็ง" />
+        </div>
+      </div>
+      <button class="primary" type="button" onclick="submitOrder()">สร้างบิล & คัดลอกไปส่ง LINE</button>
+      <div id="statusMsg" class="status"></div>
+      <div id="summaryBox" class="summary-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="cart-bar">
+    <div class="cart-inner">
+      <div>
+        <div style="font-size:12px;color:var(--muted);" id="cartCount">ยังไม่ได้เลือกเมนู</div>
+        <div style="font-weight:700;font-size:17px;" id="cartTotal">฿0</div>
+      </div>
+      <button class="primary" type="button" onclick="scrollToForm()">สรุปบิล</button>
+    </div>
+  </div>
+
+  <script>
+    const SHOP_CONFIG = {
+      lineHandle: "@cvc7065q",
+      paymentNote: "โอนผ่าน Mobile Banking / PromptPay แล้วแนบสลิปในแชต LINE",
+      sheetsWebhookUrl: "" // ใส่ URL Apps Script Web App ถ้าต้องการส่งเข้า Google Sheets อัตโนมัติ
+    };
+
+    const MENU = [
+      { id: "ame", cat: "กาแฟเย็น", name: "อเมริกาโน่เย็น", desc: "คั่วกลาง-เข้ม สดชื่น", price: 50, emoji: "🧊" },
+      { id: "cap", cat: "กาแฟเย็น", name: "คาปูชิโนเย็น", desc: "ฟองนมนุ่ม ละมุน", price: 55, emoji: "☕" },
+      { id: "lat", cat: "กาแฟเย็น", name: "ลาเต้เย็น", desc: "นมสมดุล ดื่มง่าย", price: 60, emoji: "🥛" },
+      { id: "mat", cat: "โปรโมชัน", name: "มัทฉะลาเต้เย็น", desc: "ชาเขียวเข้มข้น", price: 75, emoji: "🍵" },
+      { id: "cro", cat: "ขนม", name: "ครัวซองต์เนยสด", desc: "กรอบนอกนุ่มใน", price: 85, emoji: "🥐" },
+      { id: "bro", cat: "ขนม", name: "บราวนี่ช็อกโกแลต", desc: "เข้มข้น หนึบกำลังดี", price: 75, emoji: "🍫" }
+    ];
+
+    const SLOTS = [
+      "07:30-07:45","07:45-08:00","08:00-08:15","08:15-08:30","08:30-08:45","08:45-09:00",
+      "09:00-09:15","09:15-09:30","09:30-09:45","09:45-10:00","10:00-10:15","10:15-10:30",
+      "11:00-11:15","12:00-12:15","13:00-13:15","14:00-14:15","15:00-15:15","16:00-16:15"
+    ];
+
+    let activeCat = "ทั้งหมด";
+    const cart = {};
+
+    function init() {
+      const cats = ["ทั้งหมด", ...new Set(MENU.map(m => m.cat))];
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = cats.map(c =>
+        `<button class="tab ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+      ).join("");
+
+      const slotEl = document.getElementById("pickupSlot");
+      slotEl.innerHTML = SLOTS.map(s => `<option value="${s}">${s}</option>`).join("");
+      renderMenu();
+    }
+
+    function setCat(c) { activeCat = c; init(); }
+
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id]; else cart[id] = next;
+      renderMenu();
+      renderCart();
+    }
+
+    function renderMenu() {
+      const list = MENU.filter(m => activeCat === "ทั้งหมด" || m.cat === activeCat);
+      document.getElementById("menuList").innerHTML = list.map(m => {
+        const q = cart[m.id] || 0;
+        return `
+          <div class="menu-item">
+            <div class="thumb">${m.emoji}</div>
+            <div class="info">
+              <div class="name">${m.name}</div>
+              <div class="desc">${m.desc}</div>
+              <div class="price">฿${m.price}</div>
+            </div>
+            <div class="qty-box">
+              ${q > 0 ? `<button class="btn-q minus" onclick="changeQty('${m.id}',-1)">-</button><span>${q}</span>` : ""}
+              <button class="btn-q" onclick="changeQty('${m.id}',1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCart() {
+      let count = 0, total = 0;
+      for (const [id, q] of Object.entries(cart)) {
+        const item = MENU.find(m => m.id === id);
+        if (item) { count += q; total += item.price * q; }
+      }
+      document.getElementById("cartCount").textContent = count ? `เลือกแล้ว ${count} รายการ` : "ยังไม่ได้เลือกเมนู";
+      document.getElementById("cartTotal").textContent = `฿${total}`;
+      return { count, total };
+    }
+
+    function scrollToForm() {
+      document.getElementById("custName").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    async function submitOrder() {
+      const { count, total } = renderCart();
+      const name = document.getElementById("custName").value.trim();
+      const contact = document.getElementById("custContact").value.trim();
+      if (!count) return alert("กรุณาเลือกเมนูก่อนครับ");
+      if (!name || !contact) return alert("กรุณากรอกชื่อและช่องทางติดต่อครับ");
+
+      const type = document.getElementById("orderType").value;
+      const slot = document.getElementById("pickupSlot").value;
+      const sweet = document.getElementById("sweetness").value;
+      const note = document.getElementById("note").value.trim();
+
+      const itemsText = Object.entries(cart).map(([id, q]) => {
+        const m = MENU.find(x => x.id === id);
+        return `${m.name} x ${q} - ${sweet}`;
+      }).join("\n");
+
+      const orderId = "ORD-" + Date.now().toString().slice(-6);
+      const summary = [
+        `บิล ${orderId} | ${type} | รับ ${slot}`,
+        `ชื่อ: ${name} (${contact})`,
+        itemsText,
+        note ? `หมายเหตุ: ${note}` : null,
+        `ราคา ${total} บาท`,
+        SHOP_CONFIG.paymentNote
+      ].filter(Boolean).join("\n");
+
+      const box = document.getElementById("summaryBox");
+      box.style.display = "block";
+      box.textContent = summary;
+
+      try { await navigator.clipboard.writeText(summary); } catch (e) {}
+
+      let sheetStatus = "";
+      if (SHOP_CONFIG.sheetsWebhookUrl) {
+        try {
+          await fetch(SHOP_CONFIG.sheetsWebhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              Order_ID: orderId,
+              Customer_Name: name,
+              Contact_LINE: contact,
+              Order_Type: type,
+              Pickup_Slot: slot,
+              Items_Summary: itemsText.replace(/\n/g, ", ") + (note ? ` (${note})` : ""),
+              Total_THB: total,
+              Note: note
+            })
+          });
+          sheetStatus = " • ส่งเข้า Google Sheets แล้ว";
+        } catch (e) {
+          sheetStatus = " • ส่งเข้าชีตไม่สำเร็จ (ส่งข้อความใน LINE แทนได้)";
+        }
+      }
+
+      document.getElementById("statusMsg").textContent =
+        `คัดลอกข้อความบิลแล้ว${sheetStatus} — เปิดแชต LINE ${SHOP_CONFIG.lineHandle} แล้ววางพร้อมแนบสลิปได้เลย`;
+    }
+
+    init();
+  </script>
+</body>
+</html>
