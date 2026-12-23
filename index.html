@@ -204,10 +204,6 @@
     let latestBillText = "";
     let latestPayload = null;
 
-    function esc(s) {
-      return String(s || "").replace(/&/g, "&").replace(/"/g, """).replace(/</g, "<");
-    }
-
     function ensureUnits(id, qty) {
       if (!unitDetails[id]) unitDetails[id] = [];
       const item = MENU.find(m => m.id === id);
@@ -278,7 +274,16 @@
 
         const info = document.createElement("div");
         info.className = "info";
-        info.innerHTML = `<div class="name">${esc(m.name)}</div><div class="desc">${esc(m.desc)}</div><div class="price">฿${m.price}</div>`;
+        const nameEl = document.createElement("div");
+        nameEl.className = "name";
+        nameEl.textContent = m.name;
+        const descEl = document.createElement("div");
+        descEl.className = "desc";
+        descEl.textContent = m.desc;
+        const priceEl = document.createElement("div");
+        priceEl.className = "price";
+        priceEl.textContent = `฿${m.price}`;
+        info.append(nameEl, descEl, priceEl);
 
         const qtyBox = document.createElement("div");
         qtyBox.className = "qty-box";
