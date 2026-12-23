@@ -39,22 +39,17 @@
       padding: 7px 14px; border-radius: 999px; white-space: nowrap; cursor: pointer; font-size: 14px;
     }
     .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .container { max-width: 980px; margin: 0 auto; padding: 14px 16px; }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px 16px; }
     .menu-item {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start;
-      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-      padding: 12px; margin-bottom: 10px;
-    }
-    .item-main {
       display: flex; gap: 12px; align-items: center;
-      flex: 1 1 340px; min-width: 260px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 10px; margin-bottom: 10px;
     }
     .thumb {
       width: 76px; height: 76px; border-radius: 10px; object-fit: cover;
       background: #f1e6dc; display: flex; align-items: center; justify-content: center;
-      font-size: 28px; flex-shrink: 0; overflow: hidden;
+      font-size: 28px; flex-shrink: 0;
     }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .info { flex: 1; min-width: 0; }
     .name { font-weight: 700; font-size: 15px; }
     .desc { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
@@ -65,44 +60,28 @@
       background: var(--accent-2); color: #fff; font-size: 18px; font-weight: 700; cursor: pointer;
     }
     .btn-q.minus { background: #efe4da; color: var(--ink); }
-    .per-item-opts {
-      flex: 1 1 320px;
-      display: flex; flex-direction: column; gap: 6px;
-      background: #faf7f4; border: 1px solid var(--line); border-radius: 12px;
-      padding: 8px 10px;
-    }
-    .unit-row {
-      display: grid; grid-template-columns: auto 130px 1fr; gap: 6px; align-items: center;
-    }
-    .unit-label { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-    .unit-row select, .unit-row input {
-      padding: 6px 8px; font-size: 13px; border-radius: 8px;
-      border: 1px solid var(--line); background: #fff; color: var(--ink); width: 100%;
-    }
     .card {
       background: #fff; border: 1px solid var(--line); border-radius: 14px;
       padding: 14px; margin-top: 16px;
     }
     .card h3 { margin: 0 0 10px; font-size: 16px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 640px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .unit-row { grid-template-columns: 1fr 1fr; }
-      .unit-row .unit-label { grid-column: 1 / -1; }
-    }
     label { display: block; font-size: 13px; margin-bottom: 4px; color: var(--muted); }
-    input, select {
+    input, select, textarea {
       width: 100%; padding: 9px 10px; border: 1px solid var(--line);
       border-radius: 10px; font-size: 14px; background: #fff; color: var(--ink);
     }
     .row { margin-bottom: 10px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .cart-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: #fff; border-top: 1px solid var(--line); padding: 12px 16px;
+      box-shadow: 0 -4px 16px rgba(0,0,0,.06);
+    }
+    .cart-inner {
+      max-width: 720px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
     .primary {
       background: var(--accent); color: #fff; border: none; border-radius: 12px;
-      padding: 12px 16px; font-weight: 700; font-size: 14px; cursor: pointer;
-    }
-    .copy-btn {
-      background: var(--ok); color: #fff; border: none; border-radius: 12px;
       padding: 12px 16px; font-weight: 700; font-size: 14px; cursor: pointer;
     }
     .summary-box {
@@ -110,18 +89,6 @@
       border-radius: 12px; padding: 12px; font-size: 13px; margin-top: 10px;
     }
     .status { font-size: 13px; color: var(--ok); margin-top: 8px; }
-    .err-box {
-      background: #fff2f0; border: 1px solid #ffa39e; color: #cf1322;
-      border-radius: 10px; padding: 10px 12px; margin: 12px 16px; font-size: 13px; display: none;
-    }
-    .cart-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-      background: #fff; border-top: 1px solid var(--line); padding: 12px 16px;
-      box-shadow: 0 -4px 16px rgba(0,0,0,.06);
-    }
-    .cart-inner {
-      max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    }
   </style>
 </head>
 <body>
@@ -130,13 +97,12 @@
     <div class="sub">LINE @cvc7065q • เริ่มชงหลังตรวจสลิป • รับเร็วสุดหลังสั่ง 15 นาที</div>
   </header>
 
-  <div id="errBox" class="err-box"></div>
   <div class="tabs" id="tabs"></div>
   <div class="container">
     <div id="menuList"></div>
 
     <div class="card">
-      <h3>รายละเอียดการรับ</h3>
+      <h3>รายละเอียดการรับ & ตัวเลือก</h3>
       <div class="grid-2">
         <div class="row">
           <label>ชื่อลูกค้า *</label>
@@ -160,11 +126,21 @@
           <select id="pickupSlot"></select>
         </div>
       </div>
-
-      <div class="btn-row">
-        <button class="primary" type="button" onclick="previewOrder()">สร้างบิล (Preview)</button>
-        <button class="copy-btn" id="copyBtn" type="button" onclick="copyPreview()" style="display:none;">คัดลอก</button>
+      <div class="grid-2">
+        <div class="row">
+          <label>ความหวาน (เครื่องดื่ม)</label>
+          <select id="sweetness">
+            <option value="หวานปกติ">หวานปกติ</option>
+            <option value="หวานน้อย">หวานน้อย</option>
+            <option value="ไม่หวาน">ไม่หวาน</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>หมายเหตุเพิ่มเติม</label>
+          <input id="note" placeholder="เช่น คั่วกลาง, แยกน้ำแข็ง" />
+        </div>
       </div>
+      <button class="primary" type="button" onclick="submitOrder()">สร้างบิล & คัดลอกไปส่ง LINE</button>
       <div id="statusMsg" class="status"></div>
       <div id="summaryBox" class="summary-box" style="display:none;"></div>
     </div>
@@ -176,258 +152,154 @@
         <div style="font-size:12px;color:var(--muted);" id="cartCount">ยังไม่ได้เลือกเมนู</div>
         <div style="font-weight:700;font-size:17px;" id="cartTotal">฿0</div>
       </div>
-      <button class="primary" type="button" onclick="scrollToForm()">ไปหน้าสรุปบิล</button>
+      <button class="primary" type="button" onclick="scrollToForm()">สรุปบิล</button>
     </div>
   </div>
 
   <script>
-    window.onerror = function (msg, url, line) {
-      var el = document.getElementById("errBox");
-      if (el) {
-        el.style.display = "block";
-        el.textContent = "Script Error: " + msg + " (line " + line + ")";
-      }
-    };
-
-    var SHOP_CONFIG = {
+    const SHOP_CONFIG = {
       lineHandle: "@cvc7065q",
-      paymentNote: "โปรดชำระเงินผ่าน QR Code และแนบสลิปในแชต LINE",
-      sheetsWebhookUrl: ""
+      paymentNote: "โอนผ่าน Mobile Banking / PromptPay แล้วแนบสลิปในแชต LINE",
+      sheetsWebhookUrl: "" // ใส่ URL Apps Script Web App ถ้าต้องการส่งเข้า Google Sheets อัตโนมัติ
     };
 
-    var MENU = [
-      { id: "ame", cat: "กาแฟเย็น", name: "อเมริกาโน่เย็น", desc: "คั่วกลาง-เข้ม สดชื่น", price: 50, emoji: "🧊", img: "", isDrink: true },
-      { id: "cap", cat: "กาแฟเย็น", name: "คาปูชิโนเย็น", desc: "ฟองนมนุ่ม ละมุน", price: 55, emoji: "☕", img: "", isDrink: true },
-      { id: "lat", cat: "กาแฟเย็น", name: "ลาเต้เย็น", desc: "นมสมดุล ดื่มง่าย", price: 60, emoji: "🥛", img: "", isDrink: true },
-      { id: "mat", cat: "โปรโมชัน", name: "มัทฉะลาเต้เย็น", desc: "ชาเขียวเข้มข้น", price: 75, emoji: "🍵", img: "", isDrink: true },
-      { id: "cro", cat: "ขนม", name: "ครัวซองต์เนยสด", desc: "กรอบนอกนุ่มใน", price: 85, emoji: "🥐", img: "", isDrink: false },
-      { id: "bro", cat: "ขนม", name: "บราวนี่ช็อกโกแลต", desc: "เข้มข้น หนึบกำลังดี", price: 75, emoji: "🍫", img: "", isDrink: false }
+    const MENU = [
+      { id: "ame", cat: "กาแฟเย็น", name: "อเมริกาโน่เย็น", desc: "คั่วกลาง-เข้ม สดชื่น", price: 50, emoji: "🧊" },
+      { id: "cap", cat: "กาแฟเย็น", name: "คาปูชิโนเย็น", desc: "ฟองนมนุ่ม ละมุน", price: 55, emoji: "☕" },
+      { id: "lat", cat: "กาแฟเย็น", name: "ลาเต้เย็น", desc: "นมสมดุล ดื่มง่าย", price: 60, emoji: "🥛" },
+      { id: "mat", cat: "โปรโมชัน", name: "มัทฉะลาเต้เย็น", desc: "ชาเขียวเข้มข้น", price: 75, emoji: "🍵" },
+      { id: "cro", cat: "ขนม", name: "ครัวซองต์เนยสด", desc: "กรอบนอกนุ่มใน", price: 85, emoji: "🥐" },
+      { id: "bro", cat: "ขนม", name: "บราวนี่ช็อกโกแลต", desc: "เข้มข้น หนึบกำลังดี", price: 75, emoji: "🍫" }
     ];
 
-    var SLOTS = [
+    const SLOTS = [
       "07:30-07:45","07:45-08:00","08:00-08:15","08:15-08:30","08:30-08:45","08:45-09:00",
       "09:00-09:15","09:15-09:30","09:30-09:45","09:45-10:00","10:00-10:15","10:15-10:30",
       "11:00-11:15","12:00-12:15","13:00-13:15","14:00-14:15","15:00-15:15","16:00-16:15"
     ];
 
-    var SWEET_OPTIONS = ["หวานปกติ", "หวานน้อย", "ไม่หวาน", "หวานมาก"];
-    var activeCat = "ทั้งหมด";
-    var cart = {};
-    var unitDetails = {};
-    var latestBillText = "";
-    var latestPayload = null;
+    let activeCat = "ทั้งหมด";
+    const cart = {};
 
-    function ensureUnitDetails(id, qty) {
-      if (!unitDetails[id]) unitDetails[id] = [];
-      var item = MENU.find(function (m) { return m.id === id; });
-      while (unitDetails[id].length < qty) {
-        unitDetails[id].push({ sweet: item && item.isDrink ? "หวานปกติ" : "-", remark: "" });
-      }
-      if (unitDetails[id].length > qty) unitDetails[id].length = qty;
-    }
+    function init() {
+      const cats = ["ทั้งหมด", ...new Set(MENU.map(m => m.cat))];
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = cats.map(c =>
+        `<button class="tab ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+      ).join("");
 
-    function renderTabs() {
-      var map = {};
-      var cats = ["ทั้งหมด"];
-      MENU.forEach(function (m) {
-        if (!map[m.cat]) { map[m.cat] = true; cats.push(m.cat); }
-      });
-      document.getElementById("tabs").innerHTML = cats.map(function (c) {
-        return '<button class="tab ' + (c === activeCat ? "active" : "") + '" onclick="setCat(\'' + c + '\')">' + c + "</button>";
-      }).join("");
-    }
-
-    function renderSlots() {
-      var slotEl = document.getElementById("pickupSlot");
-      var prev = slotEl.value;
-      slotEl.innerHTML = SLOTS.map(function (s) {
-        return '<option value="' + s + '">' + s + "</option>";
-      }).join("");
-      if (prev) slotEl.value = prev;
-    }
-
-    function setCat(c) {
-      activeCat = c;
-      renderTabs();
+      const slotEl = document.getElementById("pickupSlot");
+      slotEl.innerHTML = SLOTS.map(s => `<option value="${s}">${s}</option>`).join("");
       renderMenu();
     }
 
+    function setCat(c) { activeCat = c; init(); }
+
     function changeQty(id, delta) {
-      var next = Math.max(0, (cart[id] || 0) + delta);
-      if (next === 0) {
-        delete cart[id];
-        delete unitDetails[id];
-      } else {
-        cart[id] = next;
-        ensureUnitDetails(id, next);
-      }
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id]; else cart[id] = next;
       renderMenu();
       renderCart();
     }
 
-    function updateUnitDetail(id, idx, field, val) {
-      ensureUnitDetails(id, cart[id] || 0);
-      unitDetails[id][idx][field] = val;
-    }
-
-    function escapeAttr(s) {
-      return String(s || "").replace(/&/g, "&").replace(/"/g, """).replace(/</g, "<");
-    }
-
     function renderMenu() {
-      var list = MENU.filter(function (m) {
-        return activeCat === "ทั้งหมด" || m.cat === activeCat;
-      });
-      document.getElementById("menuList").innerHTML = list.map(function (m) {
-        var q = cart[m.id] || 0;
-        var thumbHtml = m.img ? '<img src="' + escapeAttr(m.img) + '" alt="' + escapeAttr(m.name) + '" />' : m.emoji;
-        var optsHtml = "";
-        if (q > 0) {
-          ensureUnitDetails(m.id, q);
-          var rows = unitDetails[m.id].map(function (u, idx) {
-            var sweetSelect = m.isDrink
-              ? '<select onchange="updateUnitDetail(\'' + m.id + "'," + idx + ",'sweet',this.value)\">" +
-                SWEET_OPTIONS.map(function (opt) {
-                  return '<option value="' + opt + '"' + (u.sweet === opt ? " selected" : "") + ">" + opt + "</option>";
-                }).join("") + "</select>"
-              : "<select disabled><option>ไม่ระบุหวาน</option></select>";
-            return (
-              '<div class="unit-row">' +
-                '<span class="unit-label">แก้ว/ชิ้นที่ ' + (idx + 1) + "</span>" +
-                sweetSelect +
-                '<input type="text" value="' + escapeAttr(u.remark) + '" placeholder="Remark (เช่น คั่วกลาง, แยกน้ำแข็ง)" oninput="updateUnitDetail(\'' + m.id + "'," + idx + ",'remark',this.value)\" />" +
-              "</div>"
-            );
-          }).join("");
-          optsHtml = '<div class="per-item-opts">' + rows + "</div>";
-        }
-        return (
-          '<div class="menu-item">' +
-            '<div class="item-main">' +
-              '<div class="thumb">' + thumbHtml + "</div>" +
-              '<div class="info">' +
-                '<div class="name">' + m.name + "</div>" +
-                '<div class="desc">' + m.desc + "</div>" +
-                '<div class="price">฿' + m.price + "</div>" +
-              "</div>" +
-              '<div class="qty-box">' +
-                (q > 0 ? '<button class="btn-q minus" onclick="changeQty(\'' + m.id + "',-1)\">-</button><span>" + q + "</span>" : "") +
-                '<button class="btn-q" onclick="changeQty(\'' + m.id + "',1)\">+</button>" +
-              "</div>" +
-            "</div>" +
-            optsHtml +
-          "</div>"
-        );
+      const list = MENU.filter(m => activeCat === "ทั้งหมด" || m.cat === activeCat);
+      document.getElementById("menuList").innerHTML = list.map(m => {
+        const q = cart[m.id] || 0;
+        return `
+          <div class="menu-item">
+            <div class="thumb">${m.emoji}</div>
+            <div class="info">
+              <div class="name">${m.name}</div>
+              <div class="desc">${m.desc}</div>
+              <div class="price">฿${m.price}</div>
+            </div>
+            <div class="qty-box">
+              ${q > 0 ? `<button class="btn-q minus" onclick="changeQty('${m.id}',-1)">-</button><span>${q}</span>` : ""}
+              <button class="btn-q" onclick="changeQty('${m.id}',1)">+</button>
+            </div>
+          </div>
+        `;
       }).join("");
     }
 
     function renderCart() {
-      var count = 0, total = 0;
-      Object.keys(cart).forEach(function (id) {
-        var q = cart[id];
-        var item = MENU.find(function (m) { return m.id === id; });
+      let count = 0, total = 0;
+      for (const [id, q] of Object.entries(cart)) {
+        const item = MENU.find(m => m.id === id);
         if (item) { count += q; total += item.price * q; }
-      });
-      document.getElementById("cartCount").textContent = count ? "เลือกแล้ว " + count + " รายการ" : "ยังไม่ได้เลือกเมนู";
-      document.getElementById("cartTotal").textContent = "฿" + total;
-      return { count: count, total: total };
+      }
+      document.getElementById("cartCount").textContent = count ? `เลือกแล้ว ${count} รายการ` : "ยังไม่ได้เลือกเมนู";
+      document.getElementById("cartTotal").textContent = `฿${total}`;
+      return { count, total };
     }
 
     function scrollToForm() {
       document.getElementById("custName").scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
-    function previewOrder() {
-      var c = renderCart();
-      var name = document.getElementById("custName").value.trim();
-      var contact = document.getElementById("custContact").value.trim();
-      if (!c.count) return alert("กรุณาเลือกเมนูก่อนครับ");
+    async function submitOrder() {
+      const { count, total } = renderCart();
+      const name = document.getElementById("custName").value.trim();
+      const contact = document.getElementById("custContact").value.trim();
+      if (!count) return alert("กรุณาเลือกเมนูก่อนครับ");
       if (!name || !contact) return alert("กรุณากรอกชื่อและช่องทางติดต่อครับ");
 
-      var type = document.getElementById("orderType").value;
-      var slot = document.getElementById("pickupSlot").value;
-      var orderId = "ORD-" + String(Date.now()).slice(-6);
-      var lines = [];
-      var flatSummary = [];
+      const type = document.getElementById("orderType").value;
+      const slot = document.getElementById("pickupSlot").value;
+      const sweet = document.getElementById("sweetness").value;
+      const note = document.getElementById("note").value.trim();
 
-      Object.keys(cart).forEach(function (id) {
-        var q = cart[id];
-        var m = MENU.find(function (x) { return x.id === id; });
-        if (!m) return;
-        ensureUnitDetails(id, q);
-        unitDetails[id].forEach(function (u, idx) {
-          var parts = [m.name + " #" + (idx + 1)];
-          if (m.isDrink && u.sweet) parts.push(u.sweet);
-          if (u.remark && u.remark.trim()) parts.push("Remark: " + u.remark.trim());
-          var line = parts.join(" - ");
-          lines.push(line);
-          flatSummary.push(line + " (฿" + m.price + ")");
-        });
-      });
+      const itemsText = Object.entries(cart).map(([id, q]) => {
+        const m = MENU.find(x => x.id === id);
+        return `${m.name} x ${q} - ${sweet}`;
+      }).join("\n");
 
-      latestBillText = [
-        "บิล " + orderId + " | " + type + " | รับ " + slot,
-        "ชื่อ: " + name + " (" + contact + ")"
-      ].concat(lines, [
-        "ราคา " + c.total + " บาท",
+      const orderId = "ORD-" + Date.now().toString().slice(-6);
+      const summary = [
+        `บิล ${orderId} | ${type} | รับ ${slot}`,
+        `ชื่อ: ${name} (${contact})`,
+        itemsText,
+        note ? `หมายเหตุ: ${note}` : null,
+        `ราคา ${total} บาท`,
         SHOP_CONFIG.paymentNote
-      ]).join("\n");
+      ].filter(Boolean).join("\n");
 
-      var box = document.getElementById("summaryBox");
+      const box = document.getElementById("summaryBox");
       box.style.display = "block";
-      box.textContent = latestBillText;
-      document.getElementById("copyBtn").style.display = "inline-block";
+      box.textContent = summary;
 
-      latestPayload = {
-        Order_ID: orderId,
-        Customer_Name: name,
-        Contact_LINE: contact,
-        Order_Type: type,
-        Pickup_Slot: slot,
-        Items_Summary: flatSummary.join(" | "),
-        Total_THB: c.total
-      };
+      try { await navigator.clipboard.writeText(summary); } catch (e) {}
 
+      let sheetStatus = "";
       if (SHOP_CONFIG.sheetsWebhookUrl) {
-        fetch(SHOP_CONFIG.sheetsWebhookUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(latestPayload)
-        }).catch(function () {});
+        try {
+          await fetch(SHOP_CONFIG.sheetsWebhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              Order_ID: orderId,
+              Customer_Name: name,
+              Contact_LINE: contact,
+              Order_Type: type,
+              Pickup_Slot: slot,
+              Items_Summary: itemsText.replace(/\n/g, ", ") + (note ? ` (${note})` : ""),
+              Total_THB: total,
+              Note: note
+            })
+          });
+          sheetStatus = " • ส่งเข้า Google Sheets แล้ว";
+        } catch (e) {
+          sheetStatus = " • ส่งเข้าชีตไม่สำเร็จ (ส่งข้อความใน LINE แทนได้)";
+        }
       }
 
       document.getElementById("statusMsg").textContent =
-        "สร้างตัวอย่างบิลแล้ว — กดปุ่ม [คัดลอก] แล้วนำไปวางในแชต LINE " + SHOP_CONFIG.lineHandle;
+        `คัดลอกข้อความบิลแล้ว${sheetStatus} — เปิดแชต LINE ${SHOP_CONFIG.lineHandle} แล้ววางพร้อมแนบสลิปได้เลย`;
     }
 
-    function copyPreview() {
-      if (!latestBillText) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(latestBillText).then(function () {
-          document.getElementById("statusMsg").textContent =
-            "คัดลอกบิลเรียบร้อยแล้ว — เปิดแชต LINE " + SHOP_CONFIG.lineHandle + " แล้ววางพร้อมแนบสลิปได้เลย";
-        }).catch(fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-    }
-
-    function fallbackCopy() {
-      var ta = document.createElement("textarea");
-      ta.value = latestBillText;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      document.getElementById("statusMsg").textContent =
-        "คัดลอกบิลเรียบร้อยแล้ว — เปิดแชต LINE " + SHOP_CONFIG.lineHandle + " แล้ววางพร้อมแนบสลิปได้เลย";
-    }
-
-    renderTabs();
-    renderSlots();
-    renderMenu();
-    renderCart();
+    init();
   </script>
 </body>
 </html>
