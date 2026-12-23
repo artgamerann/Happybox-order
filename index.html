@@ -183,7 +183,7 @@
     };
 
     const MENU = [
-      { id: "ame", cat: "กาแฟเย็น", name: "อเมริกาโน่เย็น", desc: "คั่วกลาง-เข้ม สดชื่น", price: 50, emoji: "🧊", img: "", isDrink: true },
+      { id: "ame", cat: "กาแฟเย็น", name: "อเมริกาโน่เย็น", desc: "สดชื่น", price: 50, emoji: "🧊", img: "", isDrink: true },
       { id: "cap", cat: "กาแฟเย็น", name: "คาปูชิโนเย็น", desc: "ฟองนมนุ่ม ละมุน", price: 55, emoji: "☕", img: "", isDrink: true },
       { id: "lat", cat: "กาแฟเย็น", name: "ลาเต้เย็น", desc: "นมสมดุล ดื่มง่าย", price: 60, emoji: "🥛", img: "", isDrink: true },
       { id: "mat", cat: "โปรโมชัน", name: "มัทฉะลาเต้เย็น", desc: "ชาเขียวเข้มข้น", price: 75, emoji: "🍵", img: "", isDrink: true },
@@ -340,7 +340,7 @@
             const inp = document.createElement("input");
             inp.type = "text";
             inp.value = u.remark || "";
-            inp.placeholder = "Remark (เช่น คั่วกลาง, แยกน้ำแข็ง)";
+            inp.placeholder = "Remark (เช่น แยกน้ำแข็ง)";
             inp.addEventListener("input", () => { u.remark = inp.value; });
 
             row.append(lbl, sel, inp);
